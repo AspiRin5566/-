@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>建筑方案设计汇报 · 文本汇报</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM — Notion-Inspired
+       Source: DESIGN.md (Notion design analysis)
+       ============================================================ */
+
+    /* -------- CSS Custom Properties (Design Tokens) -------- */
+    :root {
+      /* Colors */
+      --primary: #5645d4;
+      --primary-pressed: #4534b3;
+      --primary-deep: #3a2a99;
+      --on-primary: #ffffff;
+      --brand-navy: #0a1530;
+      --brand-navy-deep: #070f24;
+      --brand-navy-mid: #1a2a52;
+      --link-blue: #0075de;
+
+      --card-tint-peach: #ffe8d4;
+      --card-tint-rose: #fde0ec;
+      --card-tint-mint: #d9f3e1;
+      --card-tint-lavender: #e6e0f5;
+      --card-tint-sky: #dcecfa;
+      --card-tint-yellow: #fef7d6;
+      --card-tint-yellow-bold: #f9e79f;
+      --card-tint-cream: #f8f5e8;
+      --card-tint-gray: #f0eeec;
+
+      --canvas: #ffffff;
+      --surface: #f6f5f4;
+      --surface-soft: #fafaf9;
+      --hairline: #e5e3df;
+      --hairline-soft: #ede9e4;
+      --hairline-strong: #c8c4be;
+      --ink-deep: #000000;
+      --ink: #1a1a1a;
+      --charcoal: #37352f;
+      --slate: #5d5b54;
+      --steel: #787671;
+      --stone: #a4a097;
+      --muted: #bbb8b1;
+      --on-dark: #ffffff;
+      --on-dark-muted: #a4a097;
+
+      --semantic-success: #1aae39;
+      --semantic-warning: #dd5b00;
+      --semantic-error: #e03131;
+
+      /* Typography - using Inter as Notion Sans fallback */
+      --font-sans: 'Inter', -apple-system, system-ui, 'Segoe UI', Helvetica, sans-serif;
+
+      /* Border Radius */
+      --radius-xs: 4px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --radius-xxl: 20px;
+      --radius-xxxl: 24px;
+      --radius-full: 9999px;
+    }
+
+    /* -------- Reset & Base -------- */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--canvas);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* -------- Typography -------- */
+    .hero-display {
+      font-family: var(--font-sans);
+      font-size: clamp(36px, 6vw, 80px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -2px;
+    }
+
+    .display-lg {
+      font-family: var(--font-sans);
+      font-size: clamp(32px, 4.5vw, 56px);
+      font-weight: 600;
+      line-height: 1.10;
+      letter-spacing: -1px;
+    }
+
+    .heading-1 {
+      font-family: var(--font-sans);
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+    }
+
+    .heading-2 {
+      font-family: var(--font-sans);
+      font-size: clamp(24px, 2.8vw, 36px);
+      font-weight: 600;
+      line-height: 1.20;
+      letter-spacing: -0.5px;
+    }
+
+    .heading-3 {
+      font-family: var(--font-sans);
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .heading-4 {
+      font-family: var(--font-sans);
+      font-size: clamp(18px, 1.8vw, 22px);
+      font-weight: 600;
+      line-height: 1.30;
+    }
+
+    .heading-5 {
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.40;
+    }
+
+    .subtitle {
+      font-family: var(--font-sans);
+      font-size: clamp(16px, 1.5vw, 18px);
+      font-weight: 400;
+      line-height: 1.50;
+    }
+
+    .body-md {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.55;
+    }
+
+    .body-sm {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.50;
+    }
+
+    .caption-bold {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.40;
+    }
+
+    .micro-uppercase {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.40;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* -------- Layout Container -------- */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+    }
+
+    /* -------- Promo Banner -------- */
+    .promo-banner {
+      background: var(--surface);
+      color: var(--ink);
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .promo-banner span {
+      color: var(--primary);
+    }
+
+    /* -------- Top Navigation -------- */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--canvas);
+      border-bottom: 1px solid var(--hairline);
+      height: 64px;
+    }
+
+    .top-nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .nav-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-primary);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--charcoal);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      color: var(--ink);
+    }
+
+    .nav-hamburger svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      .nav-cta .button-secondary { display: none; }
+      .nav-hamburger { display: block; }
+    }
+
+    /* -------- Buttons (Notion: 8px rounded, NOT pills) -------- */
+    .button-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.30;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .button-primary:hover {
+      background-color: var(--primary-pressed);
+    }
+
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.30;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--hairline-strong);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .button-secondary:hover {
+      border-color: var(--slate);
+      color: var(--ink-deep);
+    }
+
+    .button-on-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--on-dark);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.30;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .button-secondary-on-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--on-dark);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.30;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--on-dark-muted);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .button-secondary-on-dark:hover {
+      border-color: var(--on-dark);
+      color: var(--on-dark);
+    }
+
+    /* -------- Hero (深色海军蓝) -------- */
+    .hero {
+      background: var(--brand-navy);
+      color: var(--on-dark);
+      padding: 120px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative sticky-note dots (Notion signature) */
+    .hero-dots {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-dot {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: var(--radius-full);
+      opacity: 0.5;
+    }
+
+    .hero-dot:nth-child(1) { top: 12%; left: 8%; width: 16px; height: 16px; background: var(--card-tint-peach); }
+    .hero-dot:nth-child(2) { top: 20%; right: 12%; background: var(--card-tint-sky); }
+    .hero-dot:nth-child(3) { top: 45%; left: 5%; background: var(--card-tint-mint); }
+    .hero-dot:nth-child(4) { bottom: 30%; right: 8%; width: 14px; height: 14px; background: var(--card-tint-rose); }
+    .hero-dot:nth-child(5) { top: 8%; right: 30%; background: var(--card-tint-yellow); }
+    .hero-dot:nth-child(6) { bottom: 15%; left: 15%; width: 10px; height: 10px; background: var(--card-tint-lavender); }
+    .hero-dot:nth-child(7) { bottom: 10%; right: 25%; width: 18px; height: 18px; background: var(--card-tint-yellow-bold); }
+    .hero-dot:nth-child(8) { top: 35%; right: 4%; background: var(--card-tint-peach); }
+    .hero-dot:nth-child(9) { bottom: 40%; left: 20%; width: 8px; height: 8px; background: var(--card-tint-sky); }
+    .hero-dot:nth-child(10) { top: 60%; left: 30%; width: 11px; height: 11px; background: var(--card-tint-rose); }
+
+    /* Wire mesh decorative lines */
+    .hero-mesh {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.08;
+    }
+
+    .hero-mesh svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.1);
+      color: var(--on-dark);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      margin-bottom: 24px;
+      font-size: 13px;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero h1 {
+      max-width: 900px;
+      margin: 0 auto 16px;
+    }
+
+    .hero .subtitle {
+      color: var(--on-dark-muted);
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* -------- Hero Mockup Card -------- */
+    .hero-mockup {
+      margin-top: 64px;
+      background: var(--canvas);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--hairline);
+      box-shadow: rgba(15, 15, 15, 0.20) 0px 24px 48px -8px;
+      overflow: hidden;
+      text-align: left;
+      color: var(--ink);
+    }
+
+    .mockup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--hairline-soft);
+    }
+
+    .mockup-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mockup-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--steel);
+    }
+
+    .mockup-breadcrumb svg { width: 14px; height: 14px; }
+
+    .mockup-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mockup-tab {
+      padding: 6px 12px;
+      border-radius: var(--radius-xs);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: default;
+    }
+
+    .mockup-tab.active {
+      background: var(--surface);
+      color: var(--ink-deep);
+    }
+
+    .mockup-tab:not(.active) {
+      color: var(--steel);
+    }
+
+    .mockup-body {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 340px;
+    }
+
+    .mockup-sidebar {
+      background: var(--surface-soft);
+      padding: 16px;
+      border-right: 1px solid var(--hairline-soft);
+    }
+
+    .mockup-sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: var(--radius-xs);
+      font-size: 13px;
+      color: var(--charcoal);
+      cursor: default;
+    }
+
+    .mockup-sidebar-item.active {
+      background: var(--card-tint-lavender);
+      color: var(--primary-deep);
+      font-weight: 500;
+    }
+
+    .mockup-sidebar-item .icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    .mockup-content {
+      padding: 20px;
+    }
+
+    .mockup-content-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .mockup-content-header h4 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .mockup-kanban {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .mockup-column-header {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--hairline-soft);
+    }
+
+    .mockup-card {
+      background: var(--surface);
+      border-radius: var(--radius-xs);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      border: 1px solid var(--hairline-soft);
+    }
+
+    .mockup-card-title {
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .mockup-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--steel);
+    }
+
+    .mockup-card-tag {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .mockup-body {
+        grid-template-columns: 1fr;
+      }
+      .mockup-sidebar {
+        display: none;
+      }
+      .mockup-kanban {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* -------- Sections -------- */
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-header .micro-uppercase {
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .section-header .subtitle {
+      color: var(--slate);
+      max-width: 600px;
+      margin: 16px auto 0;
+    }
+
+    /* -------- Stats Row (Notion stat-row component) -------- */
+    .stats-row {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 48px 40px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 40px;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: -1px;
+      line-height: 1.1;
+    }
+
+    .stat-item p {
+      font-size: 14px;
+      color: var(--slate);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+        padding: 32px 20px;
+      }
+      .stat-item h3 {
+        font-size: 32px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* -------- Feature Cards (Pastel Tints) -------- */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      color: var(--charcoal);
+      transition: transform 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .feature-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h4 {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.30;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--slate);
+    }
+
+    /* Tint variants */
+    .feature-card.tint-peach { background: var(--card-tint-peach); }
+    .feature-card.tint-rose { background: var(--card-tint-rose); }
+    .feature-card.tint-mint { background: var(--card-tint-mint); }
+    .feature-card.tint-lavender { background: var(--card-tint-lavender); }
+    .feature-card.tint-sky { background: var(--card-tint-sky); }
+    .feature-card.tint-yellow { background: var(--card-tint-yellow); }
+    .feature-card.tint-cream { background: var(--card-tint-cream); }
+
+    .feature-card.tint-peach .feature-card-icon { background: rgba(221,91,0,0.15); color: var(--brand-orange); }
+    .feature-card.tint-rose .feature-card-icon { background: rgba(255,100,200,0.15); color: var(--brand-pink); }
+    .feature-card.tint-mint .feature-card-icon { background: rgba(26,174,57,0.15); color: var(--brand-green); }
+    .feature-card.tint-lavender .feature-card-icon { background: rgba(86,69,212,0.15); color: var(--primary); }
+    .feature-card.tint-sky .feature-card-icon { background: rgba(0,117,222,0.15); color: var(--link-blue); }
+    .feature-card.tint-yellow .feature-card-icon { background: rgba(245,215,94,0.3); color: var(--brand-brown); }
+    .feature-card.tint-cream .feature-card-icon { background: rgba(82,52,16,0.1); color: var(--slate); }
+
+    @media (max-width: 1024px) {
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* -------- Bold Yellow Banner (Notion signature) -------- */
+    .banner-yellow {
+      background: var(--card-tint-yellow-bold);
+      border-radius: var(--radius-lg);
+      padding: 64px;
+      text-align: center;
+      color: var(--charcoal);
+      margin: 64px 0;
+    }
+
+    .banner-yellow h2 {
+      max-width: 700px;
+      margin: 0 auto 12px;
+    }
+
+    .banner-yellow p {
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--slate);
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+
+    @media (max-width: 768px) {
+      .banner-yellow {
+        padding: 40px 24px;
+      }
+    }
+
+    /* -------- Content Cards (White base cards) -------- */
+    .card-base {
+      background: var(--canvas);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid var(--hairline);
+    }
+
+    .card-feature {
+      background: var(--canvas);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 1px solid var(--hairline);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 3-column grid */
+    .content-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 1024px) {
+      .content-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .content-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* -------- Image Placeholder (for renderings) -------- */
+    .image-placeholder {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--steel);
+      font-size: 14px;
+      border: 1px dashed var(--hairline-strong);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .image-placeholder .icon-bg {
+      font-size: 40px;
+      margin-bottom: 8px;
+      opacity: 0.4;
+    }
+
+    .image-placeholder .label {
+      font-weight: 500;
+    }
+
+    .image-placeholder .sublabel {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Rendering gallery grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .gallery-grid .image-placeholder {
+      aspect-ratio: 16 / 11;
+    }
+
+    .gallery-grid .image-placeholder.featured {
+      grid-column: 1 / -1;
+      aspect-ratio: 16 / 8;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-grid .image-placeholder.featured {
+        aspect-ratio: 16 / 10;
+      }
+    }
+
+    /* -------- Timeline / Process -------- */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--hairline);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 40px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -32px;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: var(--radius-full);
+      background: var(--primary);
+      border: 3px solid var(--canvas);
+      box-shadow: 0 0 0 2px var(--card-tint-lavender);
+    }
+
+    .timeline-item h4 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .timeline-item .time-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .timeline-item p {
+      font-size: 15px;
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    /* -------- Testimonial Card (Notion testimonial-card) -------- */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: var(--canvas);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 1px solid var(--hairline);
+    }
+
+    .testimonial-card .quote {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--charcoal);
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    .testimonial-card .author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testimonial-card .author-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-full);
+      background: var(--card-tint-lavender);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .testimonial-card .author-info .name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .testimonial-card .author-info .role {
+      font-size: 13px;
+      color: var(--steel);
+    }
+
+    @media (max-width: 768px) {
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* -------- FAQ / Accordion (Notion faq-accordion-item) -------- */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--canvas);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border-bottom: 1px solid var(--hairline);
+      cursor: pointer;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .faq-question svg {
+      width: 20px;
+      height: 20px;
+      color: var(--steel);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-question svg {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--slate);
+      line-height: 1.6;
+      display: none;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* -------- CTA Banner (Notion cta-banner-light) -------- */
+    .cta-banner {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 64px;
+      text-align: center;
+    }
+
+    .cta-banner h2 {
+      margin-bottom: 12px;
+    }
+
+    .cta-banner p {
+      color: var(--slate);
+      max-width: 520px;
+      margin: 0 auto 28px;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .cta-banner .button-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 768px) {
+      .cta-banner {
+        padding: 40px 24px;
+      }
+    }
+
+    /* -------- Footer (Notion footer-region) -------- */
+    .footer {
+      border-top: 1px solid var(--hairline);
+      padding: 64px 32px 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .footer-col h5 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 16px;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 14px;
+      color: var(--steel);
+      text-decoration: none;
+      padding: 4px 0;
+      transition: color 0.15s ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--charcoal);
+    }
+
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 48px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-bottom-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--steel);
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* -------- Page Section dividers -------- */
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--hairline-soft);
+      margin: 0;
+    }
+
+    /* -------- Badge tags (Notion badge-tag-*) -------- */
+    .badge-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.40;
+    }
+
+    .badge-tag.purple {
+      background: var(--card-tint-lavender);
+      color: var(--brand-purple-800);
+    }
+
+    .badge-tag.green {
+      background: var(--card-tint-mint);
+      color: var(--brand-green);
+    }
+
+    .badge-tag.orange {
+      background: var(--card-tint-peach);
+      color: var(--brand-orange-deep);
+    }
+
+    /* -------- Animations -------- */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+
+    /* -------- Utility -------- */
+    .text-center { text-align: center; }
+    .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; }
+    .mt-32 { margin-top: 32px; }
+    .mt-48 { margin-top: 48px; }
+    .mb-16 { margin-bottom: 16px; }
+    .mb-24 { margin-bottom: 24px; }
+    .mb-32 { margin-bottom: 32px; }
+    .mb-48 { margin-bottom: 48px; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       PROMO BANNER
+       ============================================================ -->
+  <div class="promo-banner">
+    <span>●</span> 建筑设计 · 方案汇报文本 &nbsp;|&nbsp; 2026 年度重点项目
+  </div>
+
+  <!-- ============================================================
+       TOP NAVIGATION
+       ============================================================ -->
+  <nav class="top-nav">
+    <div class="container">
+      <a href="#" class="nav-logo">
+        <span class="nav-logo-icon">建</span>
+        中建西北院屈培青工作室
+      </a>
+      <ul class="nav-links">
+        <li><a href="#overview">项目概况</a></li>
+        <li><a href="#philosophy">设计理念</a></li>
+        <li><a href="#analysis">方案分析</a></li>
+        <li><a href="#gallery">效果展示</a></li>
+        <li><a href="#process">设计流程</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#contact" class="button-secondary">咨询详情</a>
+        <a href="#gallery" class="button-primary">浏览方案</a>
+      </div>
+      <button class="nav-hamburger" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION (深色海军蓝带装饰圆点)
+       ============================================================ -->
+  <section class="hero">
+    <!-- Decorative sticky-note dots -->
+    <div class="hero-dots">
+      <div class="hero-dot"></div>
+      <div class="hero-dot"></div>
+      <div class="hero-dot"></div>
+      <div class="hero-dot"></div>
+      <div class="hero-dot"></div>
+      <div class="hero-dot"></div>
+      <div class="hero-dot"></div>
+      <div class="hero-dot"></div>
+      <div class="hero-dot"></div>
+      <div class="hero-dot"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-badge">✦ 2026 年度旗舰项目</div>
+      <h1 class="hero-display">兴平市第二人民医院</h1>
+      <p class="subtitle">
+        以"建筑与自然共生"为核心理念，打造一座融合现代功能与生态智慧的<br>
+        城市文化综合体，重新定义都市公共空间的可能性
+      </p>
+      <div class="hero-buttons">
+        <a href="#gallery" class="button-on-dark">浏览方案</a>
+        <a href="#philosophy" class="button-secondary-on-dark">了解设计理念 →</a>
+      </div>
+
+      <!-- Workspace Mockup Card (Notion signature component) -->
+      <div class="hero-mockup animate-in delay-3">
+        <div class="mockup-header">
+          <div class="mockup-header-left">
+            <div class="mockup-breadcrumb">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              项目总览
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              城市山林 · 生态共生
+            </div>
+          </div>
+          <div class="mockup-tabs">
+            <span class="mockup-tab active">方案总览</span>
+            <span class="mockup-tab">技术图纸</span>
+            <span class="mockup-tab">分析报告</span>
+          </div>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-sidebar">
+            <div class="mockup-sidebar-item active">
+              <span class="icon" style="background:var(--card-tint-lavender);color:var(--primary);">📋</span>
+              项目看板
+            </div>
+            <div class="mockup-sidebar-item">
+              <span class="icon" style="background:var(--card-tint-peach);color:var(--brand-orange);">📐</span>
+              设计图纸
+            </div>
+            <div class="mockup-sidebar-item">
+              <span class="icon" style="background:var(--card-tint-mint);color:var(--brand-green);">📊</span>
+              数据分析
+            </div>
+            <div class="mockup-sidebar-item">
+              <span class="icon" style="background:var(--card-tint-sky);color:var(--link-blue);">🖼</span>
+              效果图库
+            </div>
+            <div class="mockup-sidebar-item">
+              <span class="icon" style="background:var(--card-tint-rose);color:var(--brand-pink);">📝</span>
+              汇报文本
+            </div>
+          </div>
+          <div class="mockup-content">
+            <div class="mockup-content-header">
+              <h4>🏗 设计方案协作看板</h4>
+              <span style="font-size:12px;color:var(--steel);">更新于 2026.06</span>
+            </div>
+            <div class="mockup-kanban">
+              <div>
+                <div class="mockup-column-header">规划中</div>
+                <div class="mockup-card">
+                  <div class="mockup-card-title">场地初勘报告</div>
+                  <div class="mockup-card-meta">
+                    <span class="mockup-card-tag" style="background:var(--card-tint-yellow-bold);"></span>
+                    景观设计组
+                  </div>
+                </div>
+                <div class="mockup-card">
+                  <div class="mockup-card-title">交通影响评估</div>
+                  <div class="mockup-card-meta">
+                    <span class="mockup-card-tag" style="background:var(--card-tint-sky);"></span>
+                    市政规划组
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="mockup-column-header">进行中</div>
+                <div class="mockup-card" style="border-left: 3px solid var(--primary);">
+                  <div class="mockup-card-title">方案深化设计</div>
+                  <div class="mockup-card-meta">
+                    <span class="mockup-card-tag" style="background:var(--primary);"></span>
+                    主创团队
+                  </div>
+                </div>
+                <div class="mockup-card">
+                  <div class="mockup-card-title">结构模型分析</div>
+                  <div class="mockup-card-meta">
+                    <span class="mockup-card-tag" style="background:var(--card-tint-rose);"></span>
+                    结构工程组
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="mockup-column-header">已完成</div>
+                <div class="mockup-card">
+                  <div class="mockup-card-title">概念方案比选</div>
+                  <div class="mockup-card-meta">
+                    <span class="mockup-card-tag" style="background:var(--semantic-success);"></span>
+                    方案评审会
+                  </div>
+                </div>
+                <div class="mockup-card">
+                  <div class="mockup-card-title">需求调研报告</div>
+                  <div class="mockup-card-meta">
+                    <span class="mockup-card-tag" style="background:var(--semantic-success);"></span>
+                    业主反馈
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STATS ROW
+       ============================================================ -->
+  <section class="section" style="padding-bottom:0;">
+    <div class="container">
+      <div class="stats-row animate-in">
+        <div class="stat-item">
+          <h3>28,000</h3>
+          <p>总用地面积 (㎡)</p>
+        </div>
+        <div class="stat-item">
+          <h3>86,000</h3>
+          <p>总建筑面积 (㎡)</p>
+        </div>
+        <div class="stat-item">
+          <h3>45%</h3>
+          <p>绿化覆盖率</p>
+        </div>
+        <div class="stat-item">
+          <h3>12</h3>
+          <p>设计专项系统</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       项目概况
+       ============================================================ -->
+  <section id="overview" class="section">
+    <div class="container">
+      <div class="section-header">
+        <p class="micro-uppercase">Project Overview</p>
+        <h2 class="heading-1">项目概况</h2>
+        <p class="subtitle">位于城市核心区的文化综合体，集展览、办公、商业、休闲于一体</p>
+      </div>
+
+      <div class="content-grid">
+        <div class="card-feature">
+          <span class="badge-tag purple">项目定位</span>
+          <h4 style="font-size:22px;font-weight:600;margin:12px 0 8px;">城市文化新地标</h4>
+          <p style="font-size:15px;color:var(--slate);line-height:1.7;">
+            本项目位于市中心区核心地段，总建筑面积约 86,000 平方米，定位为集<br>
+            当代艺术展览、创意办公、商业配套及公共休闲于一体的城市文化综合体。<br><br>
+            项目以"城市山林"为设计概念，意图在高密度都市环境中创造一个<br>
+            与自然对话的开放空间，成为区域文化新地标。
+          </p>
+        </div>
+        <div class="card-feature">
+          <span class="badge-tag green">技术指标</span>
+          <h4 style="font-size:22px;font-weight:600;margin:12px 0 8px;">核心经济技术指标</h4>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
+            <div>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:2px;">用地面积</p>
+              <p style="font-size:16px;font-weight:600;">28,000 ㎡</p>
+            </div>
+            <div>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:2px;">总建筑面积</p>
+              <p style="font-size:16px;font-weight:600;">86,000 ㎡</p>
+            </div>
+            <div>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:2px;">容积率</p>
+              <p style="font-size:16px;font-weight:600;">2.8</p>
+            </div>
+            <div>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:2px;">建筑密度</p>
+              <p style="font-size:16px;font-weight:600;">32%</p>
+            </div>
+            <div>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:2px;">绿地率</p>
+              <p style="font-size:16px;font-weight:600;">45%</p>
+            </div>
+            <div>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:2px;">停车位</p>
+              <p style="font-size:16px;font-weight:600;">520 个</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================================
+       设计理念 (with feature cards in pastel tints)
+       ============================================================ -->
+  <section id="philosophy" class="section">
+    <div class="container">
+      <div class="section-header">
+        <p class="micro-uppercase">Design Philosophy</p>
+        <h2 class="heading-1">设计理念</h2>
+        <p class="subtitle">三大核心设计理念，重塑建筑与城市、自然、人的关系</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card tint-lavender">
+          <div class="feature-card-icon">🌿</div>
+          <h4>生态渗透</h4>
+          <p>将立体绿化系统从地面延伸至屋顶，形成连续的生态界面。建筑不再是自然的阻隔，而是自然的延伸。</p>
+        </div>
+        <div class="feature-card tint-sky">
+          <div class="feature-card-icon">🏛</div>
+          <h4>开放互联</h4>
+          <p>通过多层次公共平台与空中连廊，打破传统建筑的封闭感。让空间流动，让视线穿透，让市民融入。</p>
+        </div>
+        <div class="feature-card tint-peach">
+          <div class="feature-card-icon">✨</div>
+          <h4>在地文化</h4>
+          <p>提取当地传统建筑的院落空间与现代材料语言相融合，在当代语境中延续城市记忆与地域文脉。</p>
+        </div>
+      </div>
+
+      <!-- Bold Yellow Banner (Notion signature: high-emphasis) -->
+      <div class="banner-yellow">
+        <h2 class="heading-2">"建筑是连接人与自然的桥梁"</h2>
+        <p>我们相信，真正的可持续设计不是技术的堆砌，而是让建筑重新成为生态的一部分——会呼吸、能生长、有温度</p>
+        <span class="badge-tag orange" style="display:inline-flex;">设计宣言</span>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card tint-mint">
+          <div class="feature-card-icon">🌱</div>
+          <h4>可持续策略</h4>
+          <p>被动式节能设计、雨水回收系统、光伏一体化屋面，实现绿色建筑三星标准。</p>
+        </div>
+        <div class="feature-card tint-rose">
+          <div class="feature-card-icon">🔄</div>
+          <h4>弹性空间</h4>
+          <p>模块化结构与可变分隔系统，使空间可随功能需求灵活转换，适应未来变化。</p>
+        </div>
+        <div class="feature-card tint-cream">
+          <div class="feature-card-icon">👥</div>
+          <h4>公共参与</h4>
+          <p>开放的底层广场、退台花园与城市看台，将建筑的部分空间归还给市民。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================================
+       方案分析
+       ============================================================ -->
+  <section id="analysis" class="section">
+    <div class="container">
+      <div class="section-header">
+        <p class="micro-uppercase">Scheme Analysis</p>
+        <h2 class="heading-1">方案分析</h2>
+        <p class="subtitle">从总体布局到细部设计，全面解析方案的核心策略</p>
+      </div>
+
+      <!-- Analysis cards row -->
+      <div class="content-grid-3">
+        <div class="card-feature" style="border-top: 4px solid var(--primary);">
+          <span class="badge-tag purple">总体规划</span>
+          <h4 style="font-size:20px;font-weight:600;margin:12px 0 8px;">布局策略</h4>
+          <p style="font-size:15px;color:var(--slate);line-height:1.7;">
+            采用"一核两轴多节点"的规划结构。以中央庭院为核心，南北向文化轴与东西向生态轴交汇，连接各功能区块。建筑体量自西向东梯度跌落，与城市天际线形成柔和过渡。
+          </p>
+          <div style="margin-top:16px;">
+            <div class="image-placeholder" style="aspect-ratio:16/9;">
+              <span class="icon-bg">🏗</span>
+              <span class="label">总平面布局示意</span>
+              <span class="sublabel">插入 CAD 总平面图</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-feature" style="border-top: 4px solid var(--brand-teal);">
+          <span class="badge-tag green">功能策划</span>
+          <h4 style="font-size:20px;font-weight:600;margin:12px 0 8px;">业态分布</h4>
+          <p style="font-size:15px;color:var(--slate);line-height:1.7;">
+            地下层设停车场与设备用房；首层至二层为商业配套与公共展厅；三层至五层为创意办公空间；顶层为艺术展览馆与屋顶花园。各功能通过垂直交通核与中庭空间有机联系。
+          </p>
+          <div style="margin-top:16px;">
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                <span style="width:12px;height:12px;border-radius:3px;background:var(--primary);display:inline-block;"></span>
+                展览与文化 (35%)
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                <span style="width:12px;height:12px;border-radius:3px;background:var(--brand-teal);display:inline-block;"></span>
+                创意办公 (30%)
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                <span style="width:12px;height:12px;border-radius:3px;background:var(--card-tint-yellow-bold);display:inline-block;"></span>
+                商业配套 (20%)
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                <span style="width:12px;height:12px;border-radius:3px;background:var(--card-tint-rose);display:inline-block;"></span>
+                公共空间 (15%)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-feature" style="border-top: 4px solid var(--link-blue);">
+          <span class="badge-tag orange">交通组织</span>
+          <h4 style="font-size:20px;font-weight:600;margin:12px 0 8px;">流线设计</h4>
+          <p style="font-size:15px;color:var(--slate);line-height:1.7;">
+            人车分流体系：人行主入口设于南侧广场，车行入口位于东侧次干道。地下车库设 520 个车位，并配备 200 个非机动车位。主要人行流线串联各功能入口与公共空间节点。
+          </p>
+          <div style="margin-top:16px;">
+            <div class="image-placeholder" style="aspect-ratio:16/9;">
+              <span class="icon-bg">🚶</span>
+              <span class="label">交通流线分析</span>
+              <span class="sublabel">插入流线分析图</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================================
+       效果展示 (Rendering Gallery)
+       ============================================================ -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <div class="section-header">
+        <p class="micro-uppercase">Renderings Gallery</p>
+        <h2 class="heading-1">效果图展示</h2>
+        <p class="subtitle">从不同视角展现建筑与城市、自然的关系</p>
+      </div>
+
+      <!-- Featured rendering -->
+      <div class="gallery-grid">
+        <div class="image-placeholder featured" style="border: none; background: var(--brand-navy); color: var(--on-dark); aspect-ratio: 16/8;">
+          <div style="text-align:center;padding:40px;">
+            <span style="font-size:64px;opacity:0.3;">🏙</span>
+            <p style="font-size:22px;font-weight:600;margin-top:16px;opacity:0.8;">主透视效果图</p>
+            <p style="font-size:14px;opacity:0.5;margin-top:8px;">东南向整体鸟瞰 · 日景</p>
+            <p style="font-size:13px;opacity:0.35;margin-top:24px;">此处插入主效果图 · 建议尺寸 2400×1200px</p>
+          </div>
+        </div>
+
+        <div class="image-placeholder" style="border: none; background: linear-gradient(135deg, var(--card-tint-sky), var(--card-tint-lavender));">
+          <div style="text-align:center;padding:20px;">
+            <span style="font-size:36px;opacity:0.4;">🌳</span>
+            <p style="font-size:15px;font-weight:600;margin-top:10px;color:var(--charcoal);">庭院空间</p>
+            <p style="font-size:12px;color:var(--slate);margin-top:4px;">中央下沉庭院透视</p>
+          </div>
+        </div>
+
+        <div class="image-placeholder" style="border: none; background: linear-gradient(135deg, var(--card-tint-peach), var(--card-tint-yellow));">
+          <div style="text-align:center;padding:20px;">
+            <span style="font-size:36px;opacity:0.4;">🏛</span>
+            <p style="font-size:15px;font-weight:600;margin-top:10px;color:var(--charcoal);">入口大厅</p>
+            <p style="font-size:12px;color:var(--slate);margin-top:4px;">主入口室内透视</p>
+          </div>
+        </div>
+
+        <div class="image-placeholder" style="border: none; background: linear-gradient(135deg, var(--card-tint-mint), var(--card-tint-cream));">
+          <div style="text-align:center;padding:20px;">
+            <span style="font-size:36px;opacity:0.4;">🌆</span>
+            <p style="font-size:15px;font-weight:600;margin-top:10px;color:var(--charcoal);">夜景鸟瞰</p>
+            <p style="font-size:12px;color:var(--slate);margin-top:4px;">华灯初上的城市界面</p>
+          </div>
+        </div>
+
+        <div class="image-placeholder" style="border: none; background: linear-gradient(135deg, var(--card-tint-rose), var(--card-tint-lavender));">
+          <div style="text-align:center;padding:20px;">
+            <span style="font-size:36px;opacity:0.4;">🌿</span>
+            <p style="font-size:15px;font-weight:600;margin-top:10px;color:var(--charcoal);">屋顶花园</p>
+            <p style="font-size:12px;color:var(--slate);margin-top:4px;">第五立面景观设计</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================================
+       设计流程 (Timeline)
+       ============================================================ -->
+  <section id="process" class="section">
+    <div class="container">
+      <div class="section-header">
+        <p class="micro-uppercase">Design Process</p>
+        <h2 class="heading-1">设计流程</h2>
+        <p class="subtitle">从概念到落地，系统性推进的六大阶段</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;">
+        <div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <span class="time-label">第一阶段</span>
+              <h4>场地分析与概念定位</h4>
+              <p>对基地进行全方位的场地调研，包括区位分析、交通评估、日照分析、噪音监测等，形成设计条件手册。</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <span class="time-label">第二阶段</span>
+              <h4>方案比选与深化</h4>
+              <p>提出 3 个概念方案进行比选，从经济性、可行性、创新性三个维度综合评估，确定最优方向进行深化。</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <span class="time-label">第三阶段</span>
+              <h4>初步设计与技术协调</h4>
+              <p>各专业（建筑、结构、机电、景观、幕墙）协同设计，完成初步设计文件，进行多轮技术论证。</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <span class="time-label">第四阶段</span>
+              <h4>施工图设计</h4>
+              <p>完成全套施工图设计文件，包括建筑、结构、给排水、暖通、电气、智能化等全专业图纸。</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card-feature" style="height:100%;">
+            <span class="badge-tag purple">关键节点</span>
+            <h4 style="font-size:20px;font-weight:600;margin:12px 0 16px;">项目里程碑</h4>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--surface);border-radius:var(--radius-md);">
+                <div>
+                  <p style="font-size:14px;font-weight:600;">概念方案评审</p>
+                  <p style="font-size:12px;color:var(--steel);">已完成</p>
+                </div>
+                <span style="font-size:20px;">✅</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--surface);border-radius:var(--radius-md);">
+                <div>
+                  <p style="font-size:14px;font-weight:600;">初步设计送审</p>
+                  <p style="font-size:12px;color:var(--steel);">进行中</p>
+                </div>
+                <span style="font-size:20px;">🔄</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--surface);border-radius:var(--radius-md);">
+                <div>
+                  <p style="font-size:14px;font-weight:600;">施工图完成</p>
+                  <p style="font-size:12px;color:var(--steel);">预计 2026.09</p>
+                </div>
+                <span style="font-size:20px;">⏳</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--surface);border-radius:var(--radius-md);">
+                <div>
+                  <p style="font-size:14px;font-weight:600;">项目开工</p>
+                  <p style="font-size:12px;color:var(--steel);">预计 2026.12</p>
+                </div>
+                <span style="font-size:20px;">⏳</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--surface);border-radius:var(--radius-md);">
+                <div>
+                  <p style="font-size:14px;font-weight:600;">竣工验收</p>
+                  <p style="font-size:12px;color:var(--steel);">预计 2028.06</p>
+                </div>
+                <span style="font-size:20px;">⏳</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================================
+       FAQ 常见问题 (Notion faq-accordion-item)
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <p class="micro-uppercase">FAQ</p>
+        <h2 class="heading-1">常见问题</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <div class="faq-question">
+            项目的绿色建筑目标是什么？
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="faq-answer">
+            项目目标为国家绿色建筑三星级标准。将通过被动式节能设计（如高性能幕墙系统、自然通风策略、遮阳一体化设计）结合主动式系统（高效暖通设备、智能照明控制、雨水回收利用）实现全生命周期的低碳运营。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            如何处理与周边城市环境的关系？
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="faq-answer">
+            方案通过建筑体量的梯度跌落处理与周边住区的日照和视线关系；底层架空的开放广场将城市公共空间引入基地内部；沿街立面采用具有韵律感的竖向遮阳百叶，既满足节能需求又形成独特的城市界面。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            项目的停车配比如何考虑？
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="faq-answer">
+            按照当地规划要求及项目定位，设置 520 个地下机动车位及 200 个非机动车位。同时预留未来充电桩设施接口（配建比例不低于 30%），并设置共享单车停放区及出租车/网约车上落客区。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================================
+       客户评价 (Notion testimonial-card)
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <p class="micro-uppercase">Testimonials</p>
+        <h2 class="heading-1">客户评价</h2>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <p class="quote">"设计团队对项目所在地的文化脉络有着深刻的理解，将传统空间意蕴以当代建筑语言完美呈现，这是我们选择这个方案最重要的原因。"</p>
+          <div class="author">
+            <div class="author-avatar">张</div>
+            <div class="author-info">
+              <p class="name">张明远</p>
+              <p class="role">项目业主代表 · 城市投资集团</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="quote">"在可持续设计方面的投入令人印象深刻。从被动式策略到主动式系统，每个细节都经过精心推敲，真正做到了设计与性能的统一。"</p>
+          <div class="author">
+            <div class="author-avatar">李</div>
+            <div class="author-info">
+              <p class="name">李思涵</p>
+              <p class="role">绿色建筑顾问 · 可持续发展研究院</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================================
+       CTA BANNER (Notion cta-banner-light)
+       ============================================================ -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <h2 class="heading-1">期待与您合作</h2>
+        <p>我们致力于为每一个项目提供兼具创新性与落地性的设计解决方案</p>
+        <div class="button-group">
+          <a href="mailto:hello@arch-design.com" class="button-primary">预约洽谈</a>
+          <a href="#" class="button-secondary">下载方案简介</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER (Notion footer-region)
+       ============================================================ -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h5>关于我们</h5>
+        <a href="#">公司简介</a>
+        <a href="#">团队成员</a>
+        <a href="#">荣誉奖项</a>
+        <a href="#">新闻动态</a>
+      </div>
+      <div class="footer-col">
+        <h5>业务范围</h5>
+        <a href="#">建筑设计</a>
+        <a href="#">城市规划</a>
+        <a href="#">景观设计</a>
+        <a href="#">室内设计</a>
+      </div>
+      <div class="footer-col">
+        <h5>项目案例</h5>
+        <a href="#">文化建筑</a>
+        <a href="#">商业综合体</a>
+        <a href="#">办公园区</a>
+        <a href="#">教育建筑</a>
+      </div>
+      <div class="footer-col">
+        <h5>联系方式</h5>
+        <a href="#">hello@arch-design.com</a>
+        <a href="#">+86 21 5888 8888</a>
+        <a href="#">上海市黄浦区设计路 88 号</a>
+        <a href="#">微信公众号</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 建筑设计事务所 · All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">隐私条款</a>
+        <a href="#">服务协议</a>
+        <a href="#">网站地图</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       Simple JS for FAQ Accordion
+       ============================================================ -->
+  <script>
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('open');
+      });
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Intersection Observer for animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.animate-in').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
